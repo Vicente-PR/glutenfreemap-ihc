@@ -1,0 +1,56 @@
+# ==========================================================
+# Ética, privacidad y datos de participantes (NO subir)
+# ==========================================================
+*consentimiento*
+*Consentimiento*
+*grabacion*
+*Grabacion*
+*sin_anonimizar*
+*datos_personales*
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+
+# ==========================================================
+# Documentos internos de la asignatura y coordinación
+# ==========================================================
+CONTEXTO_MAESTRO*.md
+Evaluacion_HCI_Laboratorio_Fase3*.pdf
+guía_sin_gluten_en_tomás_moro.png
+guia_sin_gluten_en_tomas_moro.png
+
+# ==========================================================
+# Archivos temporales de Microsoft Office / Word
+# ==========================================================
+~$*.docx
+~$*.doc
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# ==========================================================
+# Sistemas operativos (Windows / macOS)
+# ==========================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# ==========================================================
+# Editores, entornos locales y variables privadas
+# ==========================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
