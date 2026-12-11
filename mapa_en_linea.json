@@ -1,0 +1,11 @@
+{
+  "navegador": "Chrome/158.0.8127.108",
+  "phase": "calles",
+  "checks": [
+    {
+      "code": "R4",
+      "state": "Correcto",
+      "result": "Calles de Santiago y Concepción, escala Chile, rueda, desconexión, reconexión y desplazamiento."
+    }
+  ]
+}

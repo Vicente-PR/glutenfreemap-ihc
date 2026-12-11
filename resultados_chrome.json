@@ -1,0 +1,169 @@
+{
+  "navegador": "Chrome/158.0.8127.108",
+  "phase": "pruebas",
+  "checks": [
+    {
+      "code": "T1.1",
+      "state": "Correcto",
+      "result": {
+        "pizza": 4,
+        "providencia": [
+          "gatanegra",
+          "elarbol"
+        ],
+        "tortas": 1,
+        "acentos": [
+          "area"
+        ],
+        "correccion": "piza",
+        "recuperacion": 0
+      }
+    },
+    {
+      "code": "T1.2",
+      "state": "Correcto",
+      "result": "Cuatro símbolos con nombres accesibles y agrupación abierta con Enter; leyenda desplegable en móvil."
+    },
+    {
+      "code": "T1.3",
+      "state": "Correcto",
+      "result": {
+        "draft": "Ver 2 resultados",
+        "bakery": 10,
+        "todosConBusqueda": 4
+      }
+    },
+    {
+      "code": "T2.1",
+      "state": "Correcto",
+      "result": "Trazas, cocina compartida y dato ausente, con fuente y consulta en ficha. Escape devolvió el foco."
+    },
+    {
+      "code": "T2.2",
+      "state": "Correcto",
+      "result": "Edición y WhatsApp prellenado comprobados sin abrir enlaces. API de copia simulada y selección manual comprobadas."
+    },
+    {
+      "code": "T3.1",
+      "state": "Correcto",
+      "result": {
+        "strict": 7,
+        "partial": [
+          "quimey",
+          "comarca",
+          "puria",
+          "guff"
+        ],
+        "exclusions": "Fuera por falta de datos: 15 sin precio registrado.",
+        "ratings": "Fuera por falta de datos: 28 sin valoración registrada.",
+        "validacion": "máximo inferior al mínimo enfocado"
+      }
+    },
+    {
+      "code": "T3.2",
+      "state": "Correcto",
+      "result": "Orden ascendente y descendente por mínimo. Sin precio al final. Restablecimiento de búsqueda, filtros y orden."
+    },
+    {
+      "code": "T3.3",
+      "state": "Correcto",
+      "result": "Persistencia tras recargar y deshacer en Guardados; aviso de trazas visible."
+    },
+    {
+      "code": "A1",
+      "state": "Correcto",
+      "result": [
+        "320×800 / 100%",
+        "320×800 / 150%",
+        "320×800 / 200%",
+        "390×844 / 100%",
+        "390×844 / 150%",
+        "390×844 / 200%",
+        "768×1024 / 100%",
+        "768×1024 / 150%",
+        "768×1024 / 200%",
+        "1366×768 / 100%",
+        "1366×768 / 150%",
+        "1366×768 / 200%"
+      ]
+    },
+    {
+      "code": "A2",
+      "state": "Correcto",
+      "result": {
+        "atajos": 4,
+        "controlesTactiles": [
+          [
+            75.078125,
+            44
+          ],
+          [
+            106.09375,
+            44
+          ],
+          [
+            105.828125,
+            44
+          ],
+          [
+            84.640625,
+            44
+          ]
+        ],
+        "foco": "Escape",
+        "movimientoReducido": "activo"
+      }
+    },
+    {
+      "code": "A3",
+      "state": "Correcto",
+      "result": "Zoom nativo 400%, área de 320 px, mapa, lista, ficha, filtros y foco."
+    },
+    {
+      "code": "A4",
+      "state": "Parcial",
+      "result": "0 infracciones automáticas en cuatro estados. Se conservan verificaciones manuales de axe y lectores de pantalla pendientes."
+    },
+    {
+      "code": "A5",
+      "state": "Correcto",
+      "result": "T1 búsqueda y ficha, T2 preparación y consulta, T3 presupuesto, dos fichas y guardado. Acciones con teclado tras usar los atajos."
+    },
+    {
+      "code": "A6",
+      "state": "Correcto",
+      "result": {
+        "texto": 14.73,
+        "textoSecundario": 6.45,
+        "avisoPreparacion": 9.4,
+        "cocina": 9.62,
+        "carta": 8.4,
+        "opciones": 5.88,
+        "terceros": 8.86,
+        "focoSobreBlanco": 8.45,
+        "bordeSobreBlanco": 4.73
+      }
+    },
+    {
+      "code": "R1",
+      "state": "Correcto",
+      "result": "Permiso denegado y concedido mediante respuestas simuladas; sin solicitud al cargar."
+    },
+    {
+      "code": "R2",
+      "state": "Correcto",
+      "result": "Guardado en memoria y aviso cuando el navegador impide persistir."
+    },
+    {
+      "code": "R3",
+      "state": "Correcto",
+      "result": {
+        "catalogo": 30,
+        "recursosGraficos": 2,
+        "cards": 30,
+        "modoMapa": "offline",
+        "consola": 0
+      }
+    }
+  ]
+}
