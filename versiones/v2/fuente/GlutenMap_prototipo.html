@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora locales con opciones sin gluten en Santiago de Chile con GlutenFreeMap.">
+  <title>GlutenFreeMap · Explora Santiago</title>
+  <link rel="icon" type="image/svg+xml" href="logo-glutenfreemap.svg">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="locales.js" defer></script>
+  <script src="mapa-santiago.js" defer></script>
+  <script src="mapa-chile.js" defer></script>
+  <script src="mapa-rutas.js" defer></script>
+  <script src="vendor/leaflet/leaflet.js" defer></script>
+  <script src="vendor/maplibre/maplibre-gl.js" defer></script>
+  <script src="vendor/maplibre/leaflet-maplibre-gl.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-view="map">
+  <nav aria-label="Accesos de teclado">
+    <a class="skip-link" href="#search" data-skip="search">Ir al buscador</a>
+    <a class="skip-link" href="#filter-launch" data-skip="filters">Ir a los filtros</a>
+    <a class="skip-link" href="#result-count" data-skip="results">Ir a los resultados</a>
+    <a class="skip-link" href="#map-title" data-skip="map">Ir al mapa</a>
+  </nav>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="logo-glutenfreemap.svg" width="50" height="50" alt="">
+      <div><strong>GlutenFreeMap</strong><span>Encuentra tu próximo lugar</span></div>
+    </div>
+    <div class="topbar-right">
+      <button class="toplink" type="button" data-action="favorites">Guardados (<span id="fav-num">0</span>)</button>
+      <button class="toplink" type="button" data-action="settings" aria-haspopup="dialog">Accesibilidad</button>
+    </div>
+  </header>
+  <main id="main" class="workspace" tabindex="-1">
+    <div class="side-head">
+      <h1 id="explore-title">Encuentra opciones sin gluten en Santiago</h1>
+      <label class="search-label" for="search">Buscar por local, comuna o comida</label>
+      <form id="search-form" class="searchbar" role="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" name="q" type="search" autocomplete="off">
+        <button type="button" class="icon-button" data-action="clear-search" aria-label="Limpiar búsqueda">×</button>
+      </form>
+      <a class="compact-map-link btn outline" href="#map-title">Ir al mapa</a>
+      <div class="quick-filters" role="group" aria-label="Filtros rápidos">
+        <button class="quick" type="button" data-quick="all" aria-pressed="true">Todos</button>
+        <button class="quick" type="button" data-quick="dedicated" aria-pressed="false">Declara 100% sin gluten</button>
+        <button class="quick" type="button" data-quick="cafe" aria-pressed="false">Cafés</button>
+        <button class="quick" type="button" data-quick="restaurant" aria-pressed="false">Restaurantes</button>
+        <button class="quick" type="button" data-quick="bakery" aria-pressed="false">Panaderías</button>
+        <button id="filter-launch" class="quick" type="button" data-action="filters" aria-haspopup="dialog">Más filtros<span id="filter-count"></span></button>
+      </div>
+      <div id="active-filter-controls" class="active-filter-controls" hidden>
+        <p id="search-status" class="small"></p>
+        <p id="filter-heading" class="small"></p>
+        <ul id="active-filters" class="filter-chips" aria-label="Filtros aplicados"></ul>
+        <button id="reset-criteria" class="btn outline" type="button" data-action="reset-criteria">Limpiar todo</button>
+      </div>
+      <p id="search-context" class="small search-context" hidden>Si buscas por celiaquía, consulta la preparación y sus fuentes. Cada ficha indica lo que se sabe sobre trazas o cocina compartida.</p>
+    </div>
+    <nav class="mobile-nav" aria-label="Vistas de GlutenFreeMap">
+      <button type="button" id="nav-map" data-action="show-map" aria-current="page">Mapa</button>
+      <button type="button" id="nav-list" data-action="show-list">Resultados</button>
+      <button type="button" id="nav-favs" data-action="favorites">Guardados</button>
+      <button type="button" data-action="settings" aria-haspopup="dialog">Ajustes</button>
+    </nav>
+    <div class="results-head">
+      <div>
+        <h2 id="result-count" tabindex="-1">Establecimientos</h2>
+        <p id="result-subtitle" class="small"></p>
+        <p id="excluded-info" class="small"></p>
+      </div>
+      <div class="row-actions">
+        <button class="btn outline" id="results-view-button" type="button" data-action="show-list">Ver resultados</button>
+        <button class="btn ghost" id="sort-button" type="button" data-action="sort" aria-haspopup="dialog">Ordenar</button>
+        <button class="btn outline" id="view-button" type="button" data-action="show-map" hidden>Volver al mapa</button>
+      </div>
+      <div id="map-empty" class="empty-state" hidden>
+        <p id="empty-description"></p>
+        <div class="row-actions">
+          <button class="btn outline" type="button" data-action="clear-search">Limpiar búsqueda</button>
+          <button class="btn outline" type="button" data-action="clear-filters">Quitar filtros</button>
+          <button class="btn outline" type="button" data-action="reset-criteria">Restablecer todo</button>
+        </div>
+      </div>
+      <div id="favorite-undo" class="favorite-notice" hidden>
+        <p id="favorite-undo-message" class="small"></p>
+        <button class="btn outline" type="button" data-action="undo-favorite">Deshacer</button>
+      </div>
+    </div>
+    <section class="results-panel" id="results-panel" aria-label="Lista de establecimientos">
+      <div id="results" class="results-list"></div>
+    </section>
+    <section class="map-area" aria-labelledby="map-title">
+      <div class="map-head">
+        <h2 id="map-title" tabindex="-1">Mapa de Santiago</h2>
+        <div class="map-actions">
+          <a class="btn outline map-to-search" href="#search">Ir a la búsqueda</a>
+          <button type="button" class="btn outline" data-action="geolocate">Mi ubicación</button>
+        </div>
+      </div>
+      <p id="location-status" class="small" role="status"></p>
+      <p id="map-status" class="small" role="status"></p>
+      <div class="map-frame">
+        <p id="map-instructions" class="sr-only">Usa las flechas del teclado o los botones de desplazamiento. Ajusta el zoom con los controles, la rueda del ratón o las teclas más y menos. Los marcadores con tilde son referenciales.</p>
+        <div id="map" role="group" aria-labelledby="map-title" aria-describedby="map-instructions"></div>
+        <div class="map-tools">
+          <button class="btn outline" id="map-country" type="button" data-action="country" hidden>Ver Chile</button>
+          <div class="map-controls" role="group" aria-label="Zoom y centrado del mapa" hidden>
+            <button type="button" class="icon-button" data-action="zoom-in" aria-label="Acercar mapa">+</button>
+            <button type="button" class="icon-button" data-action="zoom-out" aria-label="Alejar mapa">−</button>
+            <button type="button" class="icon-button" data-action="fit" aria-label="Centrar mapa en resultados">⌖</button>
+          </div>
+          <div id="map-pan" class="map-controls" role="group" aria-labelledby="map-pan-label" hidden>
+            <span id="map-pan-label" class="map-control-label">Mover mapa</span>
+            <div class="map-direction-buttons">
+              <button type="button" class="icon-button" data-action="pan-map" data-x="-1" aria-label="Mover mapa a la izquierda" title="Mover a la izquierda">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="icon-button" data-action="pan-map" data-y="-1" aria-label="Mover mapa hacia arriba" title="Mover hacia arriba">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg>
+              </button>
+              <button type="button" class="icon-button" data-action="pan-map" data-y="1" aria-label="Mover mapa hacia abajo" title="Mover hacia abajo">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+              </button>
+              <button type="button" class="icon-button" data-action="pan-map" data-x="1" aria-label="Mover mapa a la derecha" title="Mover a la derecha">
+                <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="map-credits"></div>
+        </div>
+      </div>
+      <div id="selection" class="map-selection" hidden></div>
+      <details class="map-legend">
+        <summary>Leyenda del mapa</summary>
+        <ul>
+          <li><span class="legend-pin" data-offer="kitchen" aria-hidden="true">C</span><span><span class="sr-only">Letra C. </span>Declara cocina 100% sin gluten.</span></li>
+          <li><span class="legend-pin" data-offer="menu" aria-hidden="true">≡</span><span><span class="sr-only">Tres líneas. </span>Declara carta 100% sin gluten.</span></li>
+          <li><span class="legend-pin" data-offer="options" aria-hidden="true">+</span><span><span class="sr-only">Signo más. </span>El local declara ofrecer opciones sin gluten.</span></li>
+          <li><span class="legend-pin" data-offer="reported" aria-hidden="true">i</span><span><span class="sr-only">Letra i. </span>Opciones sin gluten informadas por terceros.</span></li>
+          <li><span class="legend-number" aria-hidden="true">2</span><span>El número indica cuántos locales se agrupan por cercanía o porque comparten un punto de referencia.</span></li>
+          <li><span aria-hidden="true">~</span><span><span class="sr-only">Virgulilla. </span>Ubicación aproximada. Para llegar, revisa la dirección de la ficha.</span></li>
+        </ul>
+        <p>Los marcadores indican el tipo y origen de la información disponible. No representan una certificación de seguridad alimentaria.</p>
+      </details>
+    </section>
+  </main>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title">GlutenFreeMap</h2></dialog>
+  <dialog class="detail" id="detail" aria-labelledby="detail-title"><h2 id="detail-title">Ficha</h2></dialog>
+  <div class="sr-only" id="live" role="status" aria-atomic="true"></div>
+  <div class="sr-only" id="results-status" role="status" aria-atomic="true"></div>
+  <noscript><p>Activa JavaScript en el navegador para usar la búsqueda y el mapa de GlutenFreeMap.</p></noscript>
+</body>
+</html>
