@@ -3,7 +3,7 @@
 ## Evaluación académica
 
 - El informe anterior documenta tres entrevistas con personas reales de la fase previa. Se usó su síntesis de necesidades y decisiones como antecedente de diseño.
-- Los dos documentos heurísticos contienen evaluaciones asistidas por IA. RC35 reúne acciones técnicas de navegador y apreciaciones del perfil simulado. RC55 presenta un recorrido hipotético y un SUS simulado. Sus tiempos técnicos y resultados simulados se conservan como antecedentes metodológicos.
+
 - Esta entrega incorpora pruebas funcionales, comprobaciones de accesibilidad y evidencia real de Chrome. La pauta de Fase 3 solicita pruebas de usabilidad con personas, resultados por tarea, tiempos y errores observados, y respuestas SUS reales. Esa evidencia queda pendiente.
 - **Declaración de uso de IA.** Se utilizó Codex para cotejar las evaluaciones, implementar la iteración, ejecutar y documentar comprobaciones técnicas, y preparar las comparaciones de las capturas reales. Cada lado de las comparaciones proviene directamente del navegador. Se añadieron títulos y notas fuera de los marcos originales.
 
