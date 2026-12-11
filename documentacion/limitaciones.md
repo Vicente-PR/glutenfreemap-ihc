@@ -30,10 +30,3 @@ Los comparativos usan capturas de V1 y V2 tomadas directamente en Chrome. Los t�
 - **Accesibilidad.** Quedan por probar NVDA, VoiceOver y TalkBack, revisar manualmente los casos que dejó axe-core y ampliar la cobertura a otros navegadores y estados de la interfaz.
 - **Dispositivos físicos.** Quedan por comprobar la interacción táctil, el GPS del dispositivo y la copia y el pegado en el portapapeles del sistema.
 
-## Declaración de uso de inteligencia artificial
-
-Durante el desarrollo de GlutenFreeMap se utilizaron herramientas de inteligencia artificial para organizar la información, sintetizar las entrevistas previas y revisar la redacción. También se usaron como apoyo para analizar la interfaz, elaborar las evaluaciones heurísticas EH-PDF y EH-DOCX y generar los recorridos cognitivos simulados RC35 y RC55.
-
-Se utilizó Codex para cotejar las evaluaciones, apoyar la implementación de las mejoras de V2, ejecutar y documentar comprobaciones técnicas y preparar las comparaciones del antes y el después.
-
-Las entrevistas de Fase 2 se realizaron con personas reales. Los recorridos simulados sirvieron para explorar posibles dificultades y las comprobaciones en Chrome verificaron el comportamiento del software. Las sesiones con participantes humanos que exige la pauta de Fase 3 siguen pendientes.
