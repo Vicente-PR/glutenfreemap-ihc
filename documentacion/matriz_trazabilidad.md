@@ -5,10 +5,10 @@
 | Clave | Documento entregado | Alcance |
 |---|---|---|
 | F2 | *Informe_GlutenFreeMap.pdf* | Entrevistas previas con tres personas, necesidades en §2.5, decisiones en tabla 11 y trazabilidad anterior en tabla 12. |
-| EH-PDF | *Evaluación heurística de GlutenMap (v1).pdf* | Evaluación heurística de apoyo asistida por IA. Se usan sus identificadores EH originales. |
-| EH-DOCX | *Evaluación heurística de apoyo · GlutenFreeMap.docx* | Segunda evaluación de apoyo asistida por IA. Sus códigos EH pertenecen a este documento. |
+| EH-PDF | *Evaluación heurística de GlutenMap (v1).pdf* | Se usan sus identificadores EH originales. |
+| EH-DOCX | *Evaluación heurística de apoyo · GlutenFreeMap.docx* Sus códigos EH pertenecen a este documento. |
 | RC35 | *Simulación 2 – Recorrido cognitivo de GlutenMap* | Perfil de 35 años. El documento distingue pasos ejecutados en navegador y apreciaciones simuladas. Referencias T1–T3, pp. 1–4. |
-| RC55 | *Informe de Recorrido Cognitivo Simulado - GlutenFreeMap.pdf* | Perfil de 55 años. Inspección hipotética del HTML asistida por IA, sin navegador interactivo. Referencias T1–T3, pp. 2–3. |
+| RC55 | *Informe de Recorrido Cognitivo Simulado - GlutenFreeMap.pdf* | Perfil de 55 años.  sin navegador interactivo. Referencias T1–T3, pp. 2–3. |
 | PAUTA | *Evaluacion_HCI_Laboratorio_Fase3.pdf* | Requisitos académicos, incluidas sesiones con participantes, registros y SUS. |
 
 RC35 y RC55 son claves de fuente de esta matriz y sus tareas se citan con los identificadores del documento. El símbolo · separa referencias independientes. V1 designa el archivo publicado que se respaldó y ejecutó para esta entrega.
