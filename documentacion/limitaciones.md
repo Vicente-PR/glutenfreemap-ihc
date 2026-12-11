@@ -18,10 +18,3 @@
 | EH-DOCX EH06 y EH-PDF EH16 · Cobertura | El catálogo cubre establecimientos de Santiago. La cartografía se extiende a Chile y cambia de título con la escala. El detalle nacional de calles depende del servicio cartográfico. |
 | RC55 T3 · Comparación simultánea | Las fichas se consultan una a la vez. El registro de precios, los filtros, el orden y Guardados apoyan la comparación dentro del alcance solicitado. |
 | Preferencias y Guardados | Se almacenan en el navegador. La disponibilidad entre visitas depende del almacenamiento local y la forma en que el navegador trata los archivos HTML locales. |
-
-## Validación pendiente
-
-- **Accesibilidad asistiva.** NVDA, VoiceOver y TalkBack quedan por comprobar. Axe-core dejó elementos para revisión manual de contraste. Falta ampliar la inspección a otros navegadores, dispositivos físicos y estados interactivos. La auditoría documenta evidencias parciales frente a WCAG 2.2 AA.
-- **Copia, GPS y tacto.** Los resultados técnicos incluyen API de portapapeles simulada, selección manual, respuestas simuladas del GPS y tamaños de pantalla emulados. El portapapeles y la interacción de dispositivos físicos quedan pendientes.
-- **Usabilidad.** La V2 está preparada para observar con usuarios reales T1 (encontrar una opción), T2 (comprender la preparación y localizar un canal) y T3 (comparar precios y guardar). Medir éxito, errores, tiempos humanos y SUS corresponde a esas sesiones.
-- **Control de versiones.** La carpeta recibida funciona como espacio de trabajo local y el comando `git status` indicó ausencia de repositorio. La preservación se comprobó con hashes y comparación directa de archivos.
