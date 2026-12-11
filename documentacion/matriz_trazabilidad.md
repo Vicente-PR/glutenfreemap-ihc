@@ -2,16 +2,18 @@
 
 ## Fuentes y método
 
-| Clave | Documento entregado | Alcance |
+| Clave | Fuente | Alcance |
 |---|---|---|
-| F2 | *Informe_GlutenFreeMap.pdf* | Entrevistas previas con tres personas, necesidades en §2.5, decisiones en tabla 11 y trazabilidad anterior en tabla 12. |
-| EH-PDF | *Evaluación heurística de GlutenMap (v1).pdf* | Se usan sus identificadores EH originales. |
-| EH-DOCX | *Evaluación heurística de apoyo · GlutenFreeMap.docx* Sus códigos EH pertenecen a este documento. |
-| RC35 | *Simulación 2 – Recorrido cognitivo de GlutenMap* | Perfil de 35 años. El documento distingue pasos ejecutados en navegador y apreciaciones simuladas. Referencias T1–T3, pp. 1–4. |
-| RC55 | *Informe de Recorrido Cognitivo Simulado - GlutenFreeMap.pdf* | Perfil de 55 años.  sin navegador interactivo. Referencias T1–T3, pp. 2–3. |
-| PAUTA | *Evaluacion_HCI_Laboratorio_Fase3.pdf* | Requisitos académicos, incluidas sesiones con participantes, registros y SUS. |
+| F2 | *Informe_GlutenFreeMap.pdf* | Documenta tres entrevistas con personas reales. Las necesidades están en la sección 2.5, las decisiones en la tabla 11 y la trazabilidad previa en la tabla 12. |
+| EH-PDF | *Evaluación heurística de GlutenMap (v1).pdf* | Evaluación heurística de apoyo. Las referencias conservan sus códigos EH originales. |
+| EH-DOCX | *Evaluación heurística de apoyo · GlutenFreeMap.docx* | Segunda evaluación heurística de apoyo. Sus códigos EH son propios de este documento. |
+| RC35 | *Simulación 2 – Recorrido cognitivo de GlutenMap* | Recorrido simulado con un perfil de 35 años. El informe distingue los pasos ejecutados en el navegador de las apreciaciones simuladas. T1–T3, pp. 1–4. |
+| RC55 | *Informe de Recorrido Cognitivo Simulado - GlutenFreeMap.pdf* | Recorrido simulado con un perfil de 55 años mediante inspección hipotética del HTML, sin navegador interactivo. T1–T3, pp. 2–3. |
+| PAUTA | *Evaluacion_HCI_Laboratorio_Fase3.pdf* | Requisitos de la Fase 3, incluidas las sesiones con participantes, el registro por tarea y el cuestionario SUS. |
 
-RC35 y RC55 son claves de fuente de esta matriz y sus tareas se citan con los identificadores del documento. El símbolo · separa referencias independientes. V1 designa el archivo publicado que se respaldó y ejecutó para esta entrega.
+Los recorridos RC35 y RC55 plantean posibles dificultades. Las comprobaciones técnicas verifican el comportamiento de V1 o V2 en Chrome y se documentan en la [evaluación funcional](evaluacion_funcional.md). Las entrevistas con personas corresponden a Fase 2. Las sesiones de usabilidad de Fase 3 siguen pendientes.
+
+Los códigos de cada fila conservan su significado en la fuente citada. V1 designa el archivo publicado que se respaldó y se ejecutó para esta entrega. El apoyo de las herramientas utilizadas se describe en la [declaración de uso de inteligencia artificial](limitaciones.md#declaración-de-uso-de-inteligencia-artificial).
 
 ## Códigos de Fase 2
 
@@ -57,4 +59,4 @@ RC35 y RC55 son claves de fuente de esta matriz y sus tareas se citan con los id
 - **Presupuesto, RC55 T3.** La inspección hipotética describe ausencia de filtro económico. La ejecución de V1 confirma un máximo editable que devuelve once locales, incluidos cuatro rangos que lo superan. En V2 quedan siete con el criterio predeterminado.
 - **Leyenda, alcance y guardados.** La línea base ya incluye una leyenda, cartografía de Chile a solicitud y «Deshacer» en Guardados. EH-DOCX EH01, EH06 y EH07 y EH-PDF EH14 reflejan estados de las versiones examinadas por sus fuentes. La V2 ensayada conserva los tres mecanismos.
 
-Los hallazgos sobre datos incompletos, fotografías ilustrativas, cobertura y comparación simultánea se registran en [Limitaciones](limitaciones.md).
+Los hallazgos sobre datos incompletos, fotografías ilustrativas, cobertura y comparación simultánea se registran en [Alcance y limitaciones](limitaciones.md).
